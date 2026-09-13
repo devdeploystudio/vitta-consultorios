@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<base id="siteBase" href="/vitta-consultorios/">
+<script>if (!location.hostname.endsWith("github.io")) document.getElementById("siteBase").href = "/";</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página no encontrada · Vitta</title>
+<meta name="description" content="La página que buscás no existe o fue movida. Volvé al inicio del sitio de Vitta.">
+<meta name="robots" content="noindex">
+
+<meta name="theme-color" content="#0e6b5c">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/public.css">
+<link rel="stylesheet" href="assets/css/responsive.css">
+
+<style>
+  .error-404{
+    min-height: calc(100vh - 68px);
+    display:flex; align-items:center; justify-content:center;
+    text-align:center; padding: 90px 20px;
+    background: var(--paper-2);
+  }
+  .error-404__inner{ max-width:520px; }
+  .error-404__code{
+    font-family: var(--font-head); font-weight:800; line-height:1;
+    font-size: clamp(72px,14vw,132px); color: var(--primary);
+    letter-spacing:-.02em;
+  }
+  .error-404 .kicker{
+    display:inline-block; text-transform:uppercase; letter-spacing:.1em;
+    font-size:12.5px; font-weight:700; color: var(--primary); margin-bottom:10px;
+  }
+  .error-404 h1{ font-size: clamp(22px,3vw,28px); margin: 6px 0 14px; }
+  .error-404 p{ color: var(--muted); font-size:15px; line-height:1.6; margin-bottom:28px; }
+  .error-404__actions{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+</style>
+</head>
+<body>
+
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+<!-- NAV -->
+<nav class="pub-nav" id="pubNav">
+  <a href="index.html" class="pub-nav__brand">
+    <span class="mark"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-6 3 12 3-9 2 3h4"/></svg></span>
+    VITTA
+  </a>
+  <ul class="pub-nav__links" id="pubNavLinks">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="index.html#servicios">Servicios</a></li>
+    <li><a href="pages/informacion/sedes.html">Sedes</a></li>
+    <li><a href="pages/informacion/horarios.html">Horarios</a></li>
+    <li><a href="pages/informacion/contacto.html">Contacto</a></li>
+    <li><a href="pages/sistema/portal.html" class="btn btn--primary btn--sm pub-nav__mobile-cta">Portal de turnos</a></li>
+  </ul>
+  <div class="pub-nav__actions">
+    <a href="pages/sistema/portal.html" class="btn btn--primary btn--sm pub-nav__cta-desktop">Portal de turnos</a>
+    <button class="pub-nav__burger" id="pubBurger" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<main>
+<section class="error-404">
+  <div class="error-404__inner">
+    <p class="kicker">Error 404</p>
+    <div class="error-404__code">404</div>
+    <h1>Esta consulta no existe</h1>
+    <p>La página que buscás no está disponible: puede que el enlace esté roto o que la dirección haya cambiado. Volvé al inicio para encontrar lo que necesitás.</p>
+    <div class="error-404__actions">
+      <a href="index.html" class="btn btn--primary">Volver al inicio</a>
+      <a href="pages/sistema/portal.html" class="btn btn--ghost">Ir al portal de turnos</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer class="pub-footer">
+  <div class="pub-footer__top">
+    <div class="pub-footer__col">
+      <div class="pub-footer__brand">
+        <span class="mark"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-6 3 12 3-9 2 3h4"/></svg></span>
+        VITTA
+      </div>
+      <p>Centro de salud con clínica médica, especialidades, laboratorio e imágenes en tres sedes de la ciudad.</p>
+    </div>
+    <div class="pub-footer__col">
+      <h3>Sitio</h3>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="index.html#servicios">Servicios</a></li>
+        <li><a href="pages/informacion/sedes.html">Sedes</a></li>
+        <li><a href="pages/informacion/horarios.html">Horarios</a></li>
+      </ul>
+    </div>
+    <div class="pub-footer__col">
+      <h3>Ayuda</h3>
+      <ul>
+        <li><a href="pages/informacion/contacto.html">Contacto</a></li>
+        <li><a href="pages/sistema/portal.html">Portal de turnos</a></li>
+      </ul>
+    </div>
+    <div class="pub-footer__col">
+      <h3>Contacto</h3>
+      <ul>
+        <li><a href="https://wa.me/541140001234?text=Hola!%20Quiero%20consultar%20sobre%20un%20turno%20en%20Vitta." target="_blank" rel="noopener noreferrer">+54 11 4000-1234</a></li>
+        <li><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=contacto@vitta-salud.com.ar" target="_blank" rel="noopener noreferrer">contacto@vitta-salud.com.ar</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="pub-footer__note">
+    <span>© 2026 Vitta. Marca ficticia de demostración.</span>
+    <span class="pub-footer__credit">Sitio de prueba realizado por <a href="https://deploystudio.com.ar/" target="_blank" rel="noopener noreferrer"><img class="pub-footer__logo" src="assets/img/deploy-logo.png" alt="Deploy" width="900" height="200" loading="lazy"></a></span>
+  </div>
+</footer>
+
+<script type="module">
+  import { initCursor } from './assets/js/modules/cursor.js';
+  import { initPublicNav, initReveal } from './assets/js/modules/public.js';
+  initCursor();
+  initPublicNav();
+  initReveal();
+</script>
+</body>
+</html>

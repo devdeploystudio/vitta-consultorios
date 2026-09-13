@@ -14,6 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vitta">
 <meta property="og:locale" content="es_AR">
+<link rel="canonical" href="https://devdeploystudio.github.io/vitta-consultorios/">
 <meta property="og:url" content="https://devdeploystudio.github.io/vitta-consultorios/">
 <meta property="og:title" content="Vitta · Atención médica integral">
 <meta property="og:description" content="Clínica médica, especialidades, laboratorio e imágenes en tres sedes. Pedí tu turno online y accedé a tu historia clínica desde el portal de Vitta.">
@@ -24,6 +25,75 @@
 <meta name="twitter:title" content="Vitta · Atención médica integral">
 <meta name="twitter:description" content="Clínica médica, especialidades, laboratorio e imágenes en tres sedes. Pedí tu turno online y accedé a tu historia clínica desde el portal de Vitta.">
 <meta name="twitter:image" content="https://devdeploystudio.github.io/vitta-consultorios/assets/img/consultorio-consulta.jpg">
+
+<!-- Datos estructurados: una entrada por sede -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "MedicalClinic",
+      "name": "Vitta Recoleta",
+      "image": "https://devdeploystudio.github.io/vitta-consultorios/assets/img/consultorio-consulta.jpg",
+      "url": "https://devdeploystudio.github.io/vitta-consultorios/pages/informacion/sedes.html",
+      "telephone": "+541140001234",
+      "availableService": ["Clínica médica", "Pediatría", "Cardiología", "Ginecología", "Odontología", "Kinesiología", "Laboratorio", "Diagnóstico por imágenes"],
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Av. Las Heras 2140",
+        "addressLocality": "CABA",
+        "addressCountry": "AR"
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "08:00",
+        "closes": "20:00"
+      }
+    },
+    {
+      "@type": "MedicalClinic",
+      "name": "Vitta Belgrano",
+      "image": "https://devdeploystudio.github.io/vitta-consultorios/assets/img/consultorio-consulta.jpg",
+      "url": "https://devdeploystudio.github.io/vitta-consultorios/pages/informacion/sedes.html",
+      "telephone": "+541140005678",
+      "availableService": ["Clínica médica", "Pediatría", "Cardiología", "Ginecología", "Odontología", "Kinesiología", "Laboratorio", "Diagnóstico por imágenes"],
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Av. Cabildo 1850",
+        "addressLocality": "CABA",
+        "addressCountry": "AR"
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        "opens": "08:00",
+        "closes": "18:00"
+      }
+    },
+    {
+      "@type": "MedicalClinic",
+      "name": "Vitta Caballito",
+      "image": "https://devdeploystudio.github.io/vitta-consultorios/assets/img/consultorio-consulta.jpg",
+      "url": "https://devdeploystudio.github.io/vitta-consultorios/pages/informacion/sedes.html",
+      "telephone": "+541140009012",
+      "availableService": ["Clínica médica", "Pediatría", "Cardiología", "Ginecología", "Odontología", "Kinesiología", "Laboratorio", "Diagnóstico por imágenes"],
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Av. Rivadavia 5230",
+        "addressLocality": "CABA",
+        "addressCountry": "AR"
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "09:00",
+        "closes": "19:00"
+      }
+    }
+  ]
+}
+</script>
 
 <meta name="theme-color" content="#0e6b5c">
 <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
@@ -90,7 +160,7 @@
 <section class="pub-section">
   <div class="pub-about">
     <div class="pub-about__media reveal">
-      <img src="assets/img/consultorio-consulta.jpg" alt="Médica conversando con una paciente durante una consulta">
+      <img src="assets/img/consultorio-consulta.jpg" alt="Médica conversando con una paciente durante una consulta" loading="lazy">
     </div>
     <div class="pub-about__content reveal reveal-1">
       <p class="kicker">Quiénes somos</p>

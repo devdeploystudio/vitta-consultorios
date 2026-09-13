@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "createdAt": "2026-09-13T16:08:58.717Z",
+        "reason": "Fuente ya establecida en VITTA antes de esta sesión (marca existente del sitio), no una decisión de este trabajo; cambiar la tipografía de marca no fue pedido"
+      }
+    ]
+  }
+}
