@@ -106,6 +106,7 @@
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/public.css">
+<link rel="stylesheet" href="assets/css/home.css">
 <link rel="stylesheet" href="assets/css/responsive.css">
 </head>
 <body>
@@ -137,37 +138,134 @@
 
 <main>
 <!-- HERO -->
-<header class="pub-hero">
-  <div class="pub-hero__inner">
-    <p class="kicker">Centro de salud</p>
-    <h1>Atención médica cercana, con turnos sin vueltas.</h1>
-    <p>Clínica médica, especialidades, laboratorio e imágenes en un mismo lugar. Pedí tu turno online y accedé a tu historia clínica desde cualquier sede.</p>
-    <div class="pub-hero__actions">
-      <a href="pages/sistema/portal.html" class="btn btn--primary">Portal de turnos</a>
-      <a href="#servicios" class="btn btn--ghost">Ver especialidades</a>
+<header class="vh-hero" id="inicio">
+  <svg class="vh-pulse" id="vhPulse" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+    <path id="vhPulsePath" d="M0 120 H760 L800 120 L835 60 L880 180 L920 86 L952 120 H1150 L1180 120 L1208 84 L1236 148 L1262 120 H1440"/>
+    <circle id="vhPulseDot" r="6" cx="0" cy="120"/>
+  </svg>
+
+  <div class="vh-hero__copy">
+    <h1>Atención médica cercana, con <em>turnos sin vueltas</em>.</h1>
+    <p class="vh-hero__lead">Clínica médica, especialidades, laboratorio e imágenes en un mismo lugar. Pedí tu turno online y accedé a tu historia clínica desde cualquier sede.</p>
+    <div class="vh-hero__actions">
+      <a href="pages/sistema/portal.html" class="btn btn--primary vh-btn">Portal de turnos</a>
+      <a href="#servicios" class="btn btn--ghost vh-btn">Ver especialidades</a>
     </div>
+    <ul class="vh-facts" id="vhFacts">
+      <li><strong data-count="15" data-suffix="+">15+</strong><span>Años de trayectoria</span></li>
+      <li><strong data-count="40000" data-suffix="+" data-sep=".">40.000+</strong><span>Pacientes atendidos</span></li>
+      <li><strong data-count="60" data-suffix="+">60+</strong><span>Profesionales matriculados</span></li>
+      <li><strong data-count="3">3</strong><span>Sedes en la ciudad</span></li>
+    </ul>
   </div>
+
+  <img class="vh-hero__bg" src="assets/img/consultorio-turno-movil.jpg" alt="Recepción de Vitta: una paciente conversa con la recepcionista" width="1672" height="941" fetchpriority="high">
 </header>
 
-<div class="pub-stats reveal">
-  <div class="pub-stat"><strong>15+</strong><span>Años de trayectoria</span></div>
-  <div class="pub-stat"><strong>40.000+</strong><span>Pacientes atendidos</span></div>
-  <div class="pub-stat"><strong>60+</strong><span>Profesionales matriculados</span></div>
-  <div class="pub-stat"><strong>3</strong><span>Sedes en la ciudad</span></div>
-</div>
+<!-- CÓMO SACÁS TURNO: sección fija, el teléfono avanza con el scroll -->
+<section class="vh-steps" id="turno" aria-labelledby="stepsTitle">
+  <div class="vh-steps__pin">
+    <div class="vh-wrap vh-steps__grid">
+      <div class="vh-steps__copy">
+        <h2 id="stepsTitle">Tu turno, en <em>tres pasos</em></h2>
+        <ol class="vh-steps__list" id="stepsList">
+          <li class="is-on" data-i="0"><b>01</b><div><h3>Elegí la especialidad</h3><p>Entrá al portal y buscá la especialidad que necesitás.</p></div></li>
+          <li data-i="1"><b>02</b><div><h3>Elegí sede y horario</h3><p>Mirá los horarios disponibles en la sede que te quede cómoda.</p></div></li>
+          <li data-i="2"><b>03</b><div><h3>Listo: turno confirmado</h3><p>Lo ves en el portal y podés cambiarlo o cancelarlo cuando quieras.</p></div></li>
+        </ol>
+        <a href="pages/sistema/portal.html" class="btn btn--primary vh-btn">Ir al portal de turnos</a>
+      </div>
 
-<!-- QUE ES VITTA -->
-<section class="pub-section">
-  <div class="pub-about">
-    <div class="pub-about__media reveal">
-      <img src="assets/img/consultorio-consulta.jpg" alt="Médica conversando con una paciente durante una consulta" loading="lazy">
+      <div class="vh-steps__stage" aria-hidden="true">
+        <div class="vh-phone" id="vhPhone">
+          <i class="vh-phone__notch"></i>
+          <div class="vh-scr is-on" data-i="0">
+            <p class="vh-scr__t">Nuevo turno</p>
+            <p class="vh-scr__s">Elegí la especialidad</p>
+            <ul class="vh-opt">
+              <li>Clínica médica</li>
+              <li>Pediatría</li>
+              <li class="vh-sel">Cardiología</li>
+              <li>Ginecología</li>
+              <li>Odontología</li>
+            </ul>
+          </div>
+          <div class="vh-scr" data-i="1">
+            <p class="vh-scr__t">Cardiología</p>
+            <p class="vh-scr__s">Sede y horario</p>
+            <div class="vh-tabs"><span>Recoleta</span><span class="vh-sel">Belgrano</span><span>Caballito</span></div>
+            <div class="vh-days"><span>L<b>12</b></span><span>M<b class="vh-sel">13</b></span><span>M<b>14</b></span><span>J<b>15</b></span><span>V<b>16</b></span></div>
+            <div class="vh-slots"><span>09:00</span><span>10:30</span><span class="vh-sel">14:30</span><span>16:00</span><span>17:30</span><span>18:00</span></div>
+          </div>
+          <div class="vh-scr" data-i="2">
+            <div class="vh-ok"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="23"/><path d="M15 27l8 8 15-16"/></svg></div>
+            <p class="vh-scr__t vh-center">Turno confirmado</p>
+            <ul class="vh-sum"><li><span>Especialidad</span><b>Cardiología</b></li><li><span>Sede</span><b>Belgrano</b></li><li><span>Horario</span><b>Martes 14:30</b></li></ul>
+            <p class="vh-scr__n">Tus resultados y tu historia clínica quedan en el portal.</p>
+          </div>
+        </div>
+        <p class="vh-steps__count"><b id="stepNum">01</b> / 03</p>
+      </div>
     </div>
-    <div class="pub-about__content reveal reveal-1">
-      <p class="kicker">Quiénes somos</p>
-      <h2>Un centro de salud pensado para acompañarte, no solo para atenderte</h2>
+  </div>
+</section>
+
+<!-- ESPECIALIDADES -->
+<section class="vh-spec" id="servicios" aria-labelledby="specTitle">
+  <div class="vh-wrap vh-spec__grid">
+    <div class="vh-spec__main">
+      <h2 id="specTitle">Qué encontrás en <em>Vitta</em></h2>
+      <p class="vh-spec__lead">Ocho especialidades bajo un mismo sistema de turnos e historia clínica, para resolver la mayoría de tus consultas sin derivaciones innecesarias.</p>
+      <ol class="vh-spec__list" id="specList">
+        <li class="is-on" data-i="0" data-ideal="Controles de rutina y enfermedades crónicas"><button type="button"><span>01</span><b>Clínica médica</b></button></li>
+        <li data-i="1" data-ideal="Bebés, niños y adolescentes"><button type="button"><span>02</span><b>Pediatría</b></button></li>
+        <li data-i="2" data-ideal="Prevención y control del corazón"><button type="button"><span>03</span><b>Cardiología</b></button></li>
+        <li data-i="3" data-ideal="Controles anuales y embarazo"><button type="button"><span>04</span><b>Ginecología</b></button></li>
+        <li data-i="4" data-ideal="Toda la familia"><button type="button"><span>05</span><b>Odontología</b></button></li>
+        <li data-i="5" data-ideal="Después de una lesión o una cirugía"><button type="button"><span>06</span><b>Kinesiología</b></button></li>
+        <li data-i="6" data-ideal="Análisis de rutina y estudios pedidos"><button type="button"><span>07</span><b>Laboratorio</b></button></li>
+        <li data-i="7" data-ideal="Estudios con orden médica"><button type="button"><span>08</span><b>Diagnóstico por imágenes</b></button></li>
+      </ol>
+    </div>
+    <aside class="vh-spec__panel" aria-live="polite">
+      <div class="vh-spec__card" id="specCard">
+        <span class="vh-spec__icon" id="specIcon"></span>
+        <h3 id="specName">Clínica médica</h3>
+        <p id="specDesc">Consultas generales, control de rutina y seguimiento de enfermedades crónicas.</p>
+        <p class="vh-ideal"><span>Ideal para</span><b id="specIdeal">Controles de rutina y enfermedades crónicas</b></p>
+        <a href="pages/sistema/portal.html" class="btn btn--primary vh-btn vh-btn--sm">Pedir turno</a>
+        <i class="vh-spec__prog" id="specProg" aria-hidden="true"></i>
+      </div>
+      <template id="specData">
+        <i data-name="Clínica médica" data-desc="Consultas generales, control de rutina y seguimiento de enfermedades crónicas."><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/><path d="M9 12l2 2 4-4.3"/></svg></i>
+        <i data-name="Pediatría" data-desc="Controles de salud del niño, calendario de vacunación y guardia pediátrica."><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.2"/><path d="M3 20c0-3.3 2.7-5.7 6-5.7s6 2.4 6 5.7"/><path d="M15.5 13.5c2.6.4 4.5 2.6 4.5 6"/><circle cx="17.5" cy="7.5" r="2.4"/></svg></i>
+        <i data-name="Cardiología" data-desc="Electrocardiograma, ergometría y control cardiovascular preventivo."><svg viewBox="0 0 24 24"><path d="M20.8 8.6c0 5.4-8.8 10.4-8.8 10.4S3.2 14 3.2 8.6a4.6 4.6 0 0 1 8.8-1.9 4.6 4.6 0 0 1 8.8 1.9Z"/></svg></i>
+        <i data-name="Ginecología" data-desc="Controles anuales, seguimiento de embarazo y planificación familiar."><svg viewBox="0 0 24 24"><path d="M12 3v18M4.5 8h15M6.5 8v10a1.5 1.5 0 0 0 1.5 1.5h8a1.5 1.5 0 0 0 1.5-1.5V8"/></svg></i>
+        <i data-name="Odontología" data-desc="Control, limpieza, endodoncia y estética dental para toda la familia."><svg viewBox="0 0 24 24"><path d="M12 3c-1.5 3-2 5-2 7a2 2 0 0 0 4 0c0-2-.5-4-2-7Z"/><path d="M5 14c1-1.5 3-2.5 5-2.5"/><path d="M19 14c-1-1.5-3-2.5-5-2.5"/><path d="M5 14c0 3.5 3 6.5 7 6.5s7-3 7-6.5"/></svg></i>
+        <i data-name="Kinesiología" data-desc="Rehabilitación traumatológica, deportiva y respiratoria con seguimiento personalizado."><svg viewBox="0 0 24 24"><path d="M6 20V10M12 20V4M18 20v-7"/></svg></i>
+        <i data-name="Laboratorio" data-desc="Análisis clínicos con resultados disponibles online desde el portal."><svg viewBox="0 0 24 24"><path d="M9 3h6v4H9z"/><path d="M8 7h8l1.5 13a1.5 1.5 0 0 1-1.5 1.7H8a1.5 1.5 0 0 1-1.5-1.7L8 7Z"/><path d="M7 14h10"/></svg></i>
+        <i data-name="Diagnóstico por imágenes" data-desc="Radiografía, ecografía y densitometría ósea con turno preferencial."><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.3"/><circle cx="12" cy="12" r="3.4"/><path d="M8 5l1.5-2h5L16 5"/></svg></i>
+      </template>
+    </aside>
+  </div>
+</section>
+
+<!-- HISTORIA CLÍNICA COMPARTIDA -->
+<section class="vh-about" aria-labelledby="aboutTitle">
+  <div class="vh-wrap vh-about__grid">
+    <div class="vh-about__media">
+      <img src="assets/img/consultorio-recepcion.jpg" alt="Paciente pidiendo un turno desde el celular en la sala de espera" width="1600" height="900" loading="lazy">
+      <div class="vh-net" aria-hidden="true">
+        <svg viewBox="0 0 320 120"><path class="l l1" d="M50 22 C120 22 140 60 160 60"/><path class="l l2" d="M50 98 C120 98 140 60 160 60"/><path class="l l3" d="M270 60 H160"/></svg>
+        <span class="n n1">Recoleta</span><span class="n n2">Caballito</span><span class="n n3">Belgrano</span>
+        <span class="vh-net__core">Tu historia clínica</span>
+      </div>
+    </div>
+    <div class="vh-about__copy">
+      <h2 id="aboutTitle">Un centro de salud pensado para <em>acompañarte</em>, no solo para atenderte</h2>
       <p>Vitta es un centro de salud privado con más de 15 años de trayectoria. Combinamos clínica médica, especialidades, laboratorio y diagnóstico por imágenes, para que la mayoría de tus consultas se resuelvan sin derivarte de un lado a otro.</p>
-      <p>Cada profesional accede a tu historia clínica digital sin importar en qué sede te atendiste antes, así que no volvés a repetir tu historia médica cada vez que cambiás de consultorio.</p>
-      <ul class="pub-about__list">
+      <p class="vh-about__p2">Cada profesional accede a tu historia clínica digital sin importar en qué sede te atendiste antes, así que no volvés a repetir tu historia médica cada vez que cambiás de consultorio.</p>
+      <ul class="vh-about__list">
         <li><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Historia clínica digital compartida entre sedes</li>
         <li><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Turnos y resultados de estudios desde el portal online</li>
         <li><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Equipo profesional matriculado en cada especialidad</li>
@@ -176,84 +274,20 @@
   </div>
 </section>
 
-<!-- SERVICIOS -->
-<section class="pub-section pub-section--tight" id="servicios">
-  <div class="pub-section__head reveal">
-    <p class="kicker">Especialidades</p>
-    <h2>Qué encontrás en Vitta</h2>
-    <p>Ocho especialidades bajo un mismo sistema de turnos e historia clínica, para resolver la mayoría de tus consultas sin derivaciones innecesarias.</p>
-  </div>
-  <div class="pub-services">
-    <article class="service-card reveal">
-      <span class="service-card__icon"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/><path d="M9 12l2 2 4-4.3"/></svg></span>
-      <h3>Clínica médica</h3>
-      <p>Consultas generales, control de rutina y seguimiento de enfermedades crónicas.</p>
-    </article>
-    <article class="service-card reveal reveal-1">
-      <span class="service-card__icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.2"/><path d="M3 20c0-3.3 2.7-5.7 6-5.7s6 2.4 6 5.7"/><path d="M15.5 13.5c2.6.4 4.5 2.6 4.5 6"/><circle cx="17.5" cy="7.5" r="2.4"/></svg></span>
-      <h3>Pediatría</h3>
-      <p>Controles de salud del niño, calendario de vacunación y guardia pediátrica.</p>
-    </article>
-    <article class="service-card reveal reveal-2">
-      <span class="service-card__icon"><svg viewBox="0 0 24 24"><path d="M20.8 8.6c0 5.4-8.8 10.4-8.8 10.4S3.2 14 3.2 8.6a4.6 4.6 0 0 1 8.8-1.9 4.6 4.6 0 0 1 8.8 1.9Z"/></svg></span>
-      <h3>Cardiología</h3>
-      <p>Electrocardiograma, ergometría y control cardiovascular preventivo.</p>
-    </article>
-    <article class="service-card reveal reveal-3">
-      <span class="service-card__icon"><svg viewBox="0 0 24 24"><path d="M12 3v18M4.5 8h15M6.5 8v10a1.5 1.5 0 0 0 1.5 1.5h8a1.5 1.5 0 0 0 1.5-1.5V8"/></svg></span>
-      <h3>Ginecología</h3>
-      <p>Controles anuales, seguimiento de embarazo y planificación familiar.</p>
-    </article>
-    <article class="service-card reveal">
-      <span class="service-card__icon"><svg viewBox="0 0 24 24"><path d="M12 3c-1.5 3-2 5-2 7a2 2 0 0 0 4 0c0-2-.5-4-2-7Z"/><path d="M5 14c1-1.5 3-2.5 5-2.5"/><path d="M19 14c-1-1.5-3-2.5-5-2.5"/><path d="M5 14c0 3.5 3 6.5 7 6.5s7-3 7-6.5"/></svg></span>
-      <h3>Odontología</h3>
-      <p>Control, limpieza, endodoncia y estética dental para toda la familia.</p>
-    </article>
-    <article class="service-card reveal reveal-1">
-      <span class="service-card__icon"><svg viewBox="0 0 24 24"><path d="M6 20V10M12 20V4M18 20v-7"/></svg></span>
-      <h3>Kinesiología</h3>
-      <p>Rehabilitación traumatológica, deportiva y respiratoria con seguimiento personalizado.</p>
-    </article>
-    <article class="service-card reveal reveal-2">
-      <span class="service-card__icon"><svg viewBox="0 0 24 24"><path d="M9 3h6v4H9z"/><path d="M8 7h8l1.5 13a1.5 1.5 0 0 1-1.5 1.7H8a1.5 1.5 0 0 1-1.5-1.7L8 7Z"/><path d="M7 14h10"/></svg></span>
-      <h3>Laboratorio</h3>
-      <p>Análisis clínicos con resultados disponibles online desde el portal.</p>
-    </article>
-    <article class="service-card reveal reveal-3">
-      <span class="service-card__icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.3"/><circle cx="12" cy="12" r="3.4"/><path d="M8 5l1.5-2h5L16 5"/></svg></span>
-      <h3>Diagnóstico por imágenes</h3>
-      <p>Radiografía, ecografía y densitometría ósea con turno preferencial.</p>
-    </article>
-  </div>
-</section>
-
-<!-- POR QUE ELEGIRNOS -->
-<section class="pub-section pub-why">
-  <div class="pub-section__head reveal">
-    <p class="kicker">Por qué Vitta</p>
-    <h2>Pensado para que perder menos tiempo</h2>
-  </div>
-  <div class="pub-why__grid">
-    <div class="why-card reveal">
-      <span class="why-card__icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
-      <h3>Turnos online 24/7</h3>
-      <p>Pedí, cambiá o cancelá tu turno desde el portal cuando quieras, sin llamar por teléfono.</p>
-    </div>
-    <div class="why-card reveal reveal-1">
-      <span class="why-card__icon"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 2v4M16 2v4M4 10h16"/></svg></span>
-      <h3>Historia clínica digital</h3>
-      <p>Tus estudios y consultas anteriores, disponibles para cualquier profesional que te atienda.</p>
-    </div>
-    <div class="why-card reveal reveal-2">
-      <span class="why-card__icon"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/></svg></span>
-      <h3>Equipo matriculado</h3>
-      <p>Profesionales matriculados en cada especialidad, con actualización médica continua.</p>
+<!-- POR QUÉ VITTA -->
+<section class="vh-why" aria-labelledby="whyTitle">
+  <div class="vh-wrap">
+    <h2 id="whyTitle">Pensado para que <em>perdás menos tiempo</em></h2>
+    <div class="vh-why__grid">
+      <div class="vh-why__item"><span class="vh-why__ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><h3>Turnos online 24/7</h3><p>Pedí, cambiá o cancelá tu turno desde el portal cuando quieras, sin llamar por teléfono.</p></div>
+      <div class="vh-why__item"><span class="vh-why__ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 2v4M16 2v4M4 10h16"/></svg></span><h3>Historia clínica digital</h3><p>Tus estudios y consultas anteriores, disponibles para cualquier profesional que te atienda.</p></div>
+      <div class="vh-why__item"><span class="vh-why__ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/></svg></span><h3>Equipo matriculado</h3><p>Profesionales matriculados en cada especialidad, con actualización médica continua.</p></div>
     </div>
   </div>
 </section>
 
 <!-- CTA PORTAL -->
-<section class="pub-section">
+<section class="vh-cta">
   <div class="pub-cta reveal">
     <div class="pub-cta__inner">
       <h2>¿Necesitás un turno?</h2>
@@ -310,9 +344,11 @@
 <script type="module">
   import { initCursor } from './assets/js/modules/cursor.js';
   import { initPublicNav, initReveal } from './assets/js/modules/public.js';
+  import { initHome } from './assets/js/modules/home.js';
   initCursor();
   initPublicNav();
   initReveal();
+  initHome();
 </script>
 </body>
 </html>
