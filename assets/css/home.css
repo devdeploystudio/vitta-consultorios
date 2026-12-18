@@ -226,3 +226,7 @@
 .vh-hero h1 em { background: linear-gradient(transparent 64%, rgba(111, 224, 196, .55) 64% 94%, transparent 94%); }
 .vh-facts li { border-left-color: var(--aqua); padding-left: 14px; }
 .vh-pulse circle { fill: var(--aqua); filter: drop-shadow(0 0 8px rgba(111, 224, 196, .9)); }
+
+/* el naranja que quedaba abajo (número de la especialidad activa y subrayado de la banda oscura) pasa a verde agua */
+.vh-spec__list li.is-on span { color: #19a68b; }
+.vh-why h2 em { background: linear-gradient(transparent 64%, rgba(111, 224, 196, .5) 64% 94%, transparent 94%); }
