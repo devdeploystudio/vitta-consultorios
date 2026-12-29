@@ -230,3 +230,7 @@
 /* el naranja que quedaba abajo (número de la especialidad activa y subrayado de la banda oscura) pasa a verde agua */
 .vh-spec__list li.is-on span { color: #19a68b; }
 .vh-why h2 em { background: linear-gradient(transparent 64%, rgba(111, 224, 196, .5) 64% 94%, transparent 94%); }
+
+/* celular bajo: los pasos entran enteros */
+@media (max-width: 760px) and (max-height: 700px) { .vh-steps__pin { align-items: flex-start; padding-top: 4px; } .vh-steps__pin .btn { padding-block: 9px; } .vh-steps__pin h2 { font-size: min(7vw, 4svh); } .vh-steps__pin p { font-size: 14px; line-height: 1.4; } }
+@media (max-width: 760px) and (max-height: 700px) { .vh-steps h2 { margin-bottom: 8px; } .vh-steps__list { gap: 2px; margin-bottom: 8px; } .vh-steps__list li { padding: 6px 0; } .vh-steps__grid { gap: 8px; } }
