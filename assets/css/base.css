@@ -115,3 +115,19 @@ svg{ display:block; }
   .print-area, .print-area *{ visibility:visible; }
   .print-area{ position:absolute; top:0; left:0; width:100%; }
 }
+
+/* cursor con latido: el anillo late despacio, se vuelve cápsula con una palabra sobre lo que se toca y cada clic suelta un latido */
+.cursor-ring:not(.is-active):not(.has-label){ animation: curBeat 2.8s ease-in-out infinite; }
+@keyframes curBeat{ 0%,50%,100%{ scale:1; } 10%{ scale:1.28; } 20%{ scale:1; } 30%{ scale:1.16; } }
+.cursor-ring{ display:flex; align-items:center; justify-content:center; }
+.cursor-label{ display:none; font: 700 11px/1 var(--font-head); letter-spacing:.1em; text-transform:uppercase; white-space:nowrap; }
+.cursor-ring.has-label{ width:auto; height:34px; padding:0 15px; border-radius:99px; background: var(--primary); border-color: var(--primary); color:#fff; box-shadow:0 10px 24px -8px rgba(10,82,69,.6); animation:none; }
+.cursor-ring.has-label .cursor-label{ display:block; }
+.cursor-ring.is-on-dark.has-label{ background:#eef6f2; border-color:#eef6f2; color: var(--primary-dim); }
+.cursor-ring.has-label + .cursor-dot, .cursor-ring.has-label ~ .cursor-dot{ opacity:0; }
+.cursor-beat{ position:fixed; z-index:9998; width:14px; height:14px; margin:-7px 0 0 -7px; border-radius:50%; border:2px solid var(--primary); pointer-events:none; animation: curRipple .85s cubic-bezier(.2,.7,.2,1) forwards; }
+@keyframes curRipple{ 0%{ transform:scale(.4); opacity:.9; } 100%{ transform:scale(4.2); opacity:0; } }
+@media (hover:none), (pointer:coarse){ .cursor-beat{ display:none; } }
+@media (prefers-reduced-motion: reduce){ .cursor-ring{ animation:none !important; } .cursor-beat{ display:none; } }
+
+@media (max-width:760px){ main > section{ min-height:100svh; } }
